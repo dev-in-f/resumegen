@@ -6,9 +6,13 @@ on:
 jobs:
   test:
     uses: ./.github/workflows/tests.yaml
+  audit:
+    uses: ./.github/workflows/audit.yaml
 
   build:
-    needs: test
+    needs:
+      - test
+      - audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

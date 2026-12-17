@@ -1,0 +1,26 @@
+name: Package Audit
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Run audit
+        uses: astral-sh/setup-uv@v10.20.0
+      - run: |
+          uv pip compile pyproject.toml --all-extras \
+            --python-version 3.14 -o latest.txt
+          uv pip compile pyproject.toml --all-extras \
+            --python-version 3.14 --resolution lowest-direct \
+            -o lowest.txt
+          uvx pip-audit -r latest.txt --no-deps --disable-pip
+          uvx pip-audit -r lowest.txt --no-deps --disable-pip
