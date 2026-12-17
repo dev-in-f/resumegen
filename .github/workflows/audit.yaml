@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Run audit
-        uses: astral-sh/setup-uv@v10.20.0
+        uses: astral-sh/setup-uv@v10.4.2
       - run: |
           uv pip compile pyproject.toml --all-extras \
             --python-version 3.14 -o latest.txt
