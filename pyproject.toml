@@ -8,14 +8,14 @@ requires-python = ">=3.13"
 dependencies = [
     "click>=8.4.2",
     "dotenv>=0.9.9",
-    "jinja2",
-    "litellm>=1.90.0",
-    "pikepdf",
+    "jinja2>=3",
+    "litellm>=1.112.2",
+    "pikepdf>=10",
     "platformdirs>=4.10.0",
-    "pydantic",
+    "pydantic>=2",
     "python-dotenv>=1.2.2",
-    "pyyaml",
-    "weasyprint",
+    "pyyaml>=6",
+    "weasyprint>=70",
 ]
 
 [project.scripts]
@@ -40,12 +40,11 @@ update_changelog_on_bump = true
 major_version_zero = true
 [dependency-groups]
 dev = [
-    "commitizen",
     "freezegun>=1.5.5",
     "hatchling>=1.30.1",
     "prek>=0.4.4",
-    "pytest",
-    "pytest-cov",
+    "pytest>=9",
+    "pytest-cov>=7",
     "uv-dynamic-versioning>=0.14.0",
 ]
 
