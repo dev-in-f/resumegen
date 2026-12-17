@@ -115,13 +115,9 @@ def _pdf_xmp_metadata_injection(
         with pdf.open_metadata() as meta:
             logger.debug("Original PDF metadata: %s", meta)
             meta["dc:title"] = document_metadata.title
-            meta["dc:language"] = document_metadata.language  # type: ignore default always set through model
-            meta["xmpRights:Owner"] = document_metadata.author
-            meta["dc:subject"] = (
-                ", ".join(document_metadata.keywords)
-                if document_metadata.keywords
-                else ""
-            )
+            meta["dc:language"] = [document_metadata.language]  # type: ignore default always set through model
+            meta["xmpRights:Owner"] = [document_metadata.author]
+            meta["dc:subject"] = list(document_metadata.keywords or [])
             meta["dc:creator"] = [document_metadata.author]
             meta["xmp:CreatorTool"] = "ResumeGen v1"
             meta["pdf:keywords"] = (

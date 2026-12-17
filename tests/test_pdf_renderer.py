@@ -17,9 +17,9 @@ class TestPdfXmpMetadataInjection:
         _pdf_xmp_metadata_injection(blank_pdf, minimal_document_metadata)
         with blank_pdf.open_metadata() as meta:
             assert meta["dc:title"] == minimal_document_metadata.title
-            assert meta["dc:language"] == minimal_document_metadata.language
-            assert meta["xmpRights:Owner"] == minimal_document_metadata.author
-            assert meta["dc:subject"] == "python, engineer"
+            assert meta["dc:language"] == {minimal_document_metadata.language}
+            assert meta["xmpRights:Owner"] == {minimal_document_metadata.author}
+            assert meta["dc:subject"] == {"python", "engineer"}
             assert meta["pdf:keywords"] == "python, engineer"
             assert meta["xmp:CreatorTool"] == "ResumeGen v1"
             assert meta["pdfuaid:part"] == "1"
@@ -35,21 +35,22 @@ class TestPdfXmpMetadataInjection:
         meta = DocumentMetadata(title="T", author="A", keywords=[])
         _pdf_xmp_metadata_injection(blank_pdf, meta)
         with blank_pdf.open_metadata() as xmp:
-            assert xmp["dc:subject"] == ""
+            assert xmp["dc:subject"] == set()
             assert xmp["pdf:keywords"] == ""
 
     def test_single_keyword(self, blank_pdf):
         meta = DocumentMetadata(title="T", author="A", keywords=["python"])
         _pdf_xmp_metadata_injection(blank_pdf, meta)
         with blank_pdf.open_metadata() as xmp:
-            assert xmp["dc:subject"] == "python"
+            assert xmp["dc:subject"] == {"python"}
             assert xmp["pdf:keywords"] == "python"
 
     def test_multiple_keywords_joined_with_comma(self, blank_pdf):
         meta = DocumentMetadata(title="T", author="A", keywords=["a", "b", "c"])
         _pdf_xmp_metadata_injection(blank_pdf, meta)
         with blank_pdf.open_metadata() as xmp:
-            assert xmp["dc:subject"] == "a, b, c"
+            assert xmp["dc:subject"] == {"a", "b", "c"}
+            assert xmp["pdf:keywords"] == "a, b, c"
 
     def test_raises_exception_if_metadata_injection_fails(self, blank_pdf):
         # Simulate a failure in metadata injection by patching the open_metadata method
@@ -120,11 +121,13 @@ class TestRenderPdf:
         )
         with pikepdf.open(output_path) as pdf, pdf.open_metadata() as meta:
             assert meta["dc:title"] == minimal_resume_data.document_metadata.title
-            assert meta["dc:language"] == minimal_resume_data.document_metadata.language
-            assert (
-                meta["xmpRights:Owner"] == minimal_resume_data.document_metadata.author
-            )
-            assert meta["dc:subject"] == "python, engineer"
+            assert meta["dc:language"] == {
+                minimal_resume_data.document_metadata.language
+            }
+            assert meta["xmpRights:Owner"] == {
+                minimal_resume_data.document_metadata.author
+            }
+            assert meta["dc:subject"] == {"python", "engineer"}
             assert meta["pdf:keywords"] == "python, engineer"
             assert meta["xmp:CreatorTool"] == "ResumeGen v1"
             assert meta["pdfuaid:part"] == "1"
